@@ -36,7 +36,7 @@
   async function loadMasters() {
     let count;
     try {
-      const response = await fetch('https://mastering.tr82hy.com/api/public/completed-masters', {credentials: 'omit'});
+      const response = await fetch('https://tr82hy-artist-site.vercel.app/api/completed-masters', {credentials: 'omit'});
       if (response.ok) count = (await response.json()).completed;
     } catch { /* Traffic totals remain independent of the mastering service. */ }
     display('masters', count);
