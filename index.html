@@ -124,6 +124,32 @@
       .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
       .btn-ghost:hover { border-color: var(--ink); background: transparent; }
 
+      /* ---------- ThUrTY: official video ---------- */
+      .video-feature {
+        background: linear-gradient(120deg, #242424, #151515);
+        border: 1px solid #464646;
+        border-top: 4px solid var(--blood);
+        border-radius: 4px;
+        padding: clamp(1rem, 4vw, 1.6rem);
+        margin: 0 0 2rem;
+      }
+      .video-feature .kicker { color: #ff6878; }
+      .video-feature h2 {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        line-height: 1; margin: 0 0 0.6rem;
+      }
+      .video-feature p:not(.kicker) { color: #dedede; margin: 0 0 1rem; }
+      .video-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      .video-actions .btn { min-height: 48px; justify-content: center; }
+      .video-actions .btn:not(.btn-ghost) { background: var(--blood-deep); }
+      .video-actions .btn:not(.btn-ghost):hover { background: #b11124; }
+      .video-actions .btn-ghost { border-color: #999; }
+      .video-actions .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+      @media (max-width: 680px) {
+        .video-actions { flex-direction: column; }
+        .video-actions .btn { width: 100%; }
+      }
+
       /* ---------- CHeFFRoTT: the one feature, tracklist collapsed ---------- */
       .album-feature {
         background: var(--panel);
@@ -271,6 +297,16 @@
           <a href="https://on.soundcloud.com/gxsgEytdNAS9XxMvug" target="_blank" rel="noopener">SoundCloud ↗</a>
         </div>
         <a class="btn" href="#cheffrott">CHeFFRoTT — new album ↓</a>
+      </section>
+
+      <section class="video-feature" id="thurty-video" aria-labelledby="thurty-title">
+        <p class="kicker">New music video — out now</p>
+        <h2 class="display" id="thurty-title">ThUrTY</h2>
+        <p>Official music video · Track 3 from CHeFFRoTT.</p>
+        <div class="video-actions">
+          <a class="btn" href="https://music.apple.com/us/music-video/thurty/6843126422" target="_blank" rel="noopener" aria-label="Watch ThUrTY on Apple Music (opens in a new tab)">Watch on Apple Music ↗</a>
+          <a class="btn btn-ghost" href="https://tidal.com/browse/video/585182047" target="_blank" rel="noopener" aria-label="Watch ThUrTY on TIDAL (opens in a new tab)">Watch on TIDAL ↗</a>
+        </div>
       </section>
 
       <section class="album-feature" id="cheffrott" aria-label="CHeFFRoTT — new album">
