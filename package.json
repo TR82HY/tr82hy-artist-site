@@ -1,0 +1,5 @@
+{
+  "name": "tr82hy-artist-site",
+  "private": true,
+  "dependencies": { "@neondatabase/serverless": "1.2.2" }
+}
