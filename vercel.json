@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/watch", "destination": "/watch.html" }
+  ],
+  "headers": [
+    {
+      "source": "/watch.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ]
+}

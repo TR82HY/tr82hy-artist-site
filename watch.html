@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Private activity totals for TR/\2HY. Not linked from the public site." />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0505" />
+    <title>Watch — TR/\2HY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0b0505;
+        --panel: #160a0a;
+        --ink: #f2ead9;
+        --muted: #b8a89a;
+        --blood: #e8122a;
+        --line: #2e1515;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(800px 420px at 90% 0%, rgba(232, 18, 42, 0.14), transparent 60%),
+          var(--bg);
+        color: var(--ink);
+        font-family: "Patrick Hand", "Segoe UI", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.45;
+      }
+      a { color: var(--blood); }
+      .display {
+        font-family: "Anton", "Arial Narrow", sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        transform: skewX(-5deg);
+      }
+      .kicker {
+        color: var(--blood);
+        font-size: 0.82rem;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        margin: 0 0 0.6rem;
+      }
+      header.nav {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(11, 5, 5, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        max-width: 1080px; margin: 0 auto;
+        padding: 0.6rem 1.25rem;
+        display: flex; align-items: center; gap: 0.8rem;
+      }
+      .logo {
+        font-family: "Anton", sans-serif;
+        color: var(--ink);
+        font-size: 1.35rem;
+        text-decoration: none;
+        transform: skewX(-5deg);
+        margin-right: auto;
+        padding: 0.35rem 0.25rem;
+      }
+      .logo b { color: var(--blood); font-weight: 400; }
+      .nav a.link { color: var(--ink); text-decoration: none; padding: 0.45rem 0.8rem; border-radius: 4px; }
+      .nav a.link:hover { background: #1e0d0d; }
+      .nav a:focus-visible, .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      main { max-width: 1080px; margin: 0 auto; padding: 2.2rem 1.25rem 3rem; }
+      h1 { font-size: clamp(3rem, 8vw, 5rem); line-height: 0.92; margin: 0 0 0.7rem; }
+      .note { color: var(--muted); max-width: 46ch; margin: 0 0 1.4rem; font-size: 1.1rem; }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+      .stat {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--blood);
+        border-radius: 4px;
+        padding: 1rem 1.1rem;
+      }
+      .stat .num { font-family: "Anton", sans-serif; font-size: 2.2rem; line-height: 1; display: block; }
+      .stat .lbl { color: var(--muted); font-size: 0.95rem; display: block; margin-top: 0.3rem; }
+      .status { color: var(--muted); margin: 1rem 0; }
+      .btn {
+        display: inline-flex; align-items: center;
+        padding: 0.7rem 1.3rem;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        font-family: inherit; font-size: 1.05rem;
+        cursor: pointer;
+      }
+      .btn:hover { border-color: var(--ink); }
+      .btn:disabled { opacity: 0.55; cursor: wait; }
+      @media (max-width: 800px) {
+        .stats { grid-template-columns: 1fr 1fr; }
+        body { font-size: 18px; }
+      }
+      @media (max-width: 520px) {
+        .stats { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="logo" href="/" aria-label="TR/\2HY — public site">TR/<b>\</b>2HY</a>
+        <a class="link" href="/">Public site</a>
+      </div>
+    </header>
+    <main>
+      <p class="kicker">Not linked from the site</p>
+      <h1 class="display">Watch</h1>
+      <p class="note">Page views, countries, browsers, and finished masters. Bookmark this page. It is not in the public nav.</p>
+      <div class="stats">
+        <div class="stat"><span class="num" id="views" aria-label="Count unavailable">—</span><span class="lbl">Page views</span></div>
+        <div class="stat"><span class="num" id="countries" aria-label="Count unavailable">—</span><span class="lbl">Countries reached</span></div>
+        <div class="stat"><span class="num" id="visitors" aria-label="Count unavailable">—</span><span class="lbl">Unique browsers</span></div>
+        <div class="stat"><span class="num" id="masters" aria-label="Count unavailable">—</span><span class="lbl">Completed masters</span></div>
+      </div>
+      <p class="status" id="status">Loading totals…</p>
+      <p class="status">Totals since tracking began. Each finished track counts once across all export formats. Opening this page does not add a view.</p>
+      <button class="btn" type="button" id="refresh">Refresh</button>
+    </main>
+    <script>
+      (function () {
+        var numbers = new Intl.NumberFormat();
+        var status = document.getElementById("status");
+        var refreshBtn = document.getElementById("refresh");
+
+        function show(id, value) {
+          var field = document.getElementById(id);
+          if (Number.isSafeInteger(value) && value >= 0) {
+            field.textContent = numbers.format(value);
+            field.removeAttribute("aria-label");
+          } else {
+            field.textContent = "\u2014";
+            field.setAttribute("aria-label", "Count unavailable");
+          }
+        }
+
+        async function load() {
+          refreshBtn.disabled = true;
+          var traffic = {};
+          var masters;
+          var failed = false;
+          try {
+            var response = await fetch("/api/activity", { credentials: "omit", cache: "no-store" });
+            if (!response.ok) throw new Error("traffic");
+            traffic = await response.json();
+          } catch (error) {
+            failed = true;
+          }
+          try {
+            var mastersResponse = await fetch("/api/completed-masters", { credentials: "omit", cache: "no-store" });
+            if (!mastersResponse.ok) throw new Error("masters");
+            masters = (await mastersResponse.json()).completed;
+          } catch (error) {
+            failed = true;
+          }
+          show("views", Number(traffic.views));
+          show("countries", Number(traffic.countries));
+          show("visitors", Number(traffic.visitors));
+          show("masters", Number(masters));
+          var when = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+          status.textContent = failed
+            ? "Some totals did not load. They are read from the live site. Checked " + when + "."
+            : "Updated " + when + ".";
+          refreshBtn.disabled = false;
+        }
+
+        refreshBtn.addEventListener("click", load);
+        load();
+        setInterval(function () {
+          if (!document.hidden) load();
+        }, 30000);
+      })();
+    </script>
+  </body>
+</html>
