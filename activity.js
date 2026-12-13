@@ -39,7 +39,7 @@
     const pageUrl = location.pathname + (allowed.toString() ? '?' + allowed : '');
     const send = fields => {
       const body = new URLSearchParams({source,campaign,content,...fields});
-      fetch('/api/music-insights',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+      fetch('/api/music-insights',{method:'POST',credentials:'omit',referrerPolicy:'origin',
         headers:{'Content-Type':'text/plain'},body:body.toString(),keepalive:true}).catch(()=>{});
     };
     if (view) send({view});
@@ -112,7 +112,7 @@
         }
         fields.set('visitor', visitor);
       } catch { /* Storage is optional for counting views. */ }
-      options = {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: fields.toString()};
+      options = {method: 'POST', referrerPolicy:'origin', headers: {'Content-Type': 'text/plain'}, body: fields.toString()};
     }
     let counts = {};
     try {
